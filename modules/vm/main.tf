@@ -177,8 +177,13 @@ resource "proxmox_virtual_environment_vm" "vm" {
 
   cpu {
     cores = var.cpu
-    type  = "x86-64-v2-AES"
+    // VMs are not migrated, so pass through the host CPU (RDRAND, AES-NI, AVX, ...).
+    // This overrides the template's cpu type, so it must match the images.
+    type = "host"
   }
+
+  // No rng block: rng0 is inherited from the template on clone and the
+  // provider leaves it alone when unset (setting it here needs root@pam).
 
   memory {
     dedicated = var.memory
