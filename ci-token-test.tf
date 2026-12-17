@@ -13,7 +13,8 @@ module "ci_token_test" {
     gateway = local.vmbr0v23_gateway
   }
 
-  cpu         = 1
-  memory      = 1024
-  replacement = 1
+  cpu    = 1
+  memory = 1024
+  # 2: rebuilt so its snippets move to ci-snippets (user_data_file_id changes are ignored on live VMs)
+  replacement = 2
 }
