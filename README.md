@@ -8,9 +8,9 @@ Terraform to manage proxmox
    privilege a refresh needs: Proxmox only shows a VM's disks to a user with `VM.Config.Disk`. Snippets get
    their own grant in the `ci-snippets` step below.
     ```bash
-    pveum user token add <ci-user>@pve plan --privsep 1
+    pveum user token add githubActions@pam plan --privsep 1
     pveum role add TerraformPlan --privs VM.Config.Disk
-    pveum acl modify / --tokens '<ci-user>@pve!plan' --roles PVEAuditor,TerraformPlan
+    pveum acl modify / --tokens 'githubActions@pam!plan' --roles PVEAuditor,TerraformPlan
     ```
 1. GitHub secrets
     - Repository secrets (any branch): `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, and `PROXMOX_VE_API_TOKEN` set to
@@ -47,7 +47,7 @@ Terraform to manage proxmox
     mkdir -p /srv/pve-ci-snippets
     pvesm add dir ci-snippets --path /srv/pve-ci-snippets --content snippets
     pveum role add TerraformPlanSnippets --privs Datastore.Allocate,Datastore.Audit
-    pveum acl modify /storage/ci-snippets --tokens '<ci-user>@pve!plan' --roles TerraformPlanSnippets
+    pveum acl modify /storage/ci-snippets --tokens 'githubActions@pam!plan' --roles TerraformPlanSnippets
     ```
     Never grant `Datastore.Allocate` on `freenas-nfs`: there it means deleting any VM's disk. An ACL on a
     deeper path replaces the inherited roles for that path, which is why the snippets role repeats
