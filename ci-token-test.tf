@@ -7,6 +7,8 @@ module "ci_token_test" {
   image_family = local.family_ubuntu_noble_lts_amd64_hardened
   datastore_id = local.freenas_nfs_datastore
 
+  snippets_datastore_id = local.ci_snippets_datastore
+
   network_device_bridge = "vmbr0v23"
   ip_config_ipv4 = {
     address = "192.168.23.60/${local.vmbr0v23_cidr}"

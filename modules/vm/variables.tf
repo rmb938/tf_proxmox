@@ -13,8 +13,7 @@ variable "datastore_id" {
 # Snippets live on their own local dir storage, so the PR plan token's Datastore.Allocate (needed to
 # list snippets) covers only them, never the VM disks on datastore_id.
 variable "snippets_datastore_id" {
-  type    = string
-  default = "ci-snippets"
+  type = string
 }
 
 variable "cpu" {
