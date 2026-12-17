@@ -53,4 +53,7 @@ jobs:
           # refresh, so drift shows up in the PR plan. The admin token and SSH key live only in the `apply`
           # environment.
           PROXMOX_VE_API_TOKEN: ${{ secrets.PROXMOX_VE_API_TOKEN }}
-        run: terraform plan -parallelism=2 -out tfplan
+        # -lock=false: only the `apply` environment may write to the GCS state bucket, so PR plans
+        # can't take the state lock. Reading without it is safe: GCS writes are atomic, and the main
+        # apply plans again under the lock.
+        run: terraform plan -lock=false -parallelism=2 -out tfplan
