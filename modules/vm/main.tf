@@ -34,7 +34,7 @@ resource "terraform_data" "replacement" {
 
 resource "proxmox_virtual_environment_file" "user_data" {
   content_type = "snippets"
-  datastore_id = var.datastore_id
+  datastore_id = var.snippets_datastore_id
   node_name    = data.proxmox_virtual_environment_vms.family.vms[0].node_name
 
   source_raw {
@@ -58,7 +58,7 @@ resource "random_uuid" "instance_id" {
 
 resource "proxmox_virtual_environment_file" "meta_data" {
   content_type = "snippets"
-  datastore_id = var.datastore_id
+  datastore_id = var.snippets_datastore_id
   node_name    = data.proxmox_virtual_environment_vms.family.vms[0].node_name
 
   source_raw {

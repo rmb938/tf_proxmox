@@ -13,6 +13,9 @@ jobs:
 
     name: Terraform Apply
     runs-on: ubuntu-latest
+    # The `apply` environment only deploys from main. Its secrets (admin API token, SSH key)
+    # override the read-only repo-level PROXMOX_VE_API_TOKEN that PR plans use.
+    environment: apply
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +30,14 @@ jobs:
         uses: 'google-github-actions/auth@v2'
         with:
           workload_identity_provider: 'projects/455628669441/locations/global/workloadIdentityPools/github-actions/providers/gha-tf-proxmox'
+
+      - uses: smallstep/action-install-step-cli@main
+
+      - name: Bootstrap Step CLI
+        run: |
+          sudo step ca root /usr/local/share/ca-certificates/smallstep-homelab-prod.crt --ca-url https://hl-us-homelab1-step-ca.tailnet-047c.ts.net --fingerprint 111301fb085dfc83f5390c0be68df3d68f5584853df0cb4c442383c33f2bd83a
+          sudo chmod 0644 /usr/local/share/ca-certificates/smallstep-homelab-prod.crt
+          sudo update-ca-certificates
 
       - uses: hashicorp/setup-terraform@v3
         with:

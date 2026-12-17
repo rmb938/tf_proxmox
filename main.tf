@@ -13,6 +13,7 @@ terraform {
 
 locals {
   freenas_nfs_datastore                     = "freenas-nfs"
+  ci_snippets_datastore                     = "ci-snippets"
   family_ubuntu_noble_lts_amd64_hardened    = "ubuntu-noble-lts-amd64-hardened"
   family_ubuntu_noble_lts_amd64_application = "ubuntu-noble-lts-amd64-application"
 
