@@ -49,6 +49,6 @@ jobs:
 
       - name: Terraform Plan
         env:
+          # Read-only (PVEAuditor) token; the admin token and SSH key live only in the `apply` environment.
           PROXMOX_VE_API_TOKEN: ${{ secrets.PROXMOX_VE_API_TOKEN }}
-          PROXMOX_VE_SSH_PRIVATE_KEY: ${{ secrets.PROXMOX_VE_SSH_PRIVATE_KEY }}
         run: terraform plan -parallelism=2 -out tfplan
