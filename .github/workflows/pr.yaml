@@ -51,4 +51,7 @@ jobs:
         env:
           # Read-only (PVEAuditor) token; the admin token and SSH key live only in the `apply` environment.
           PROXMOX_VE_API_TOKEN: ${{ secrets.PROXMOX_VE_API_TOKEN }}
-        run: terraform plan -parallelism=2 -out tfplan
+        # -refresh=false: refreshing needs write privileges (Proxmox requires VM.Config.Disk to read a
+        # VM's disk info, and hides snippets from content listings without Datastore.Allocate). The
+        # apply on main refuses to run if anything drifted, so this plan is what gets applied.
+        run: terraform plan -refresh=false -parallelism=2 -out tfplan
