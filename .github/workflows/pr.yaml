@@ -13,21 +13,27 @@ jobs:
     name: Terraform Plan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Actions are pinned to commit SHAs (comment = the tag it was on) so a moved tag can't run new
+      # code with this job's secrets.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Tailscale
-        uses: tailscale/github-action@v4
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:githubactions-tf-proxmox
 
       - name: Auth GCP
-        uses: "google-github-actions/auth@v2"
+        uses: "google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed" # v2.1.13
         with:
           workload_identity_provider: "projects/455628669441/locations/global/workloadIdentityPools/github-actions/providers/gha-tf-proxmox"
 
-      - uses: smallstep/action-install-step-cli@main
+      # No tags upstream; pinned to main's commit. An explicit version avoids the unauthenticated
+      # "latest release" API lookup, which gets rate limited and installs "null".
+      - uses: smallstep/action-install-step-cli@b2bcb7fdcf0d6362d454b56879e531bf44eccb11 # main, 2023-10-20
+        with:
+          step-cli-version: "0.31.1"
 
       - name: Bootstrap Step CLI
         run: |
@@ -35,7 +41,7 @@ jobs:
           sudo chmod 0644 /usr/local/share/ca-certificates/smallstep-homelab-prod.crt
           sudo update-ca-certificates
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
           terraform_version: "1.10.3"
 
@@ -43,9 +49,10 @@ jobs:
         id: fmt
         run: terraform fmt -check -diff
 
+      # -lockfile=readonly: providers must match the committed .terraform.lock.hcl hashes.
       - name: Terraform Init
         id: init
-        run: terraform init
+        run: terraform init -lockfile=readonly
 
       - name: Terraform Plan
         env:
