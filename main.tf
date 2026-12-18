@@ -23,4 +23,6 @@ locals {
 
   vmbr0v23_cidr    = "24"
   vmbr0v23_gateway = "192.168.23.254"
+  # Hurricane Electric /64 that OPNsense advertises on VLAN 23 (VMs use SLAAC EUI-64 in it).
+  vmbr0v23_ipv6_slaac_prefix = "2001:470:c14c:1::/64"
 }

@@ -149,6 +149,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
 
   network_device {
     bridge = var.network_device_bridge
+    // See firewall.tf.
+    firewall = true
   }
 
   dynamic "network_device" {

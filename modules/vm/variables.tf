@@ -39,15 +39,44 @@ variable "additional_network_device_bridges" {
   default = []
 }
 
+# Static only: the firewall's ipfilter allows just this address (see firewall.tf).
 variable "ip_config_ipv4" {
   type = object({
     address = string
     gateway = string
   })
-  default = {
-    address = "dhcp"
-    gateway = null
+
+  validation {
+    condition     = can(cidrhost(var.ip_config_ipv4.address, 0))
+    error_message = "ip_config_ipv4.address must be a static address in CIDR notation, e.g. 192.168.23.10/24."
   }
+}
+
+# The /64 that net0's bridge advertises for SLAAC, e.g. 2001:470:c14c:1::/64 on vmbr0v23. The VM's EUI-64
+# address in it is added to the firewall's ipfilter set, which drops any other global IPv6 address.
+variable "ipv6_slaac_prefix" {
+  type = string
+
+  validation {
+    condition     = can(regex("^[0-9a-f]{1,4}(:[0-9a-f]{1,4}){3}::/64$", var.ipv6_slaac_prefix))
+    error_message = "ipv6_slaac_prefix must be a /64 written as four lowercase groups and ::/64, e.g. 2001:470:c14c:1::/64."
+  }
+}
+
+# Extra firewall rules for this VM, after the default ones in firewall.tf. Both policies are ACCEPT, so
+# these are usually DROPs (or an ACCEPT followed by a DROP to allow-list a port).
+variable "firewall_rules" {
+  type = list(object({
+    type    = string # in or out
+    action  = string # ACCEPT, DROP or REJECT
+    proto   = optional(string)
+    source  = optional(string)
+    dest    = optional(string)
+    sport   = optional(string)
+    dport   = optional(string)
+    comment = optional(string)
+  }))
+  default = []
 }
 
 variable "replacement" {
