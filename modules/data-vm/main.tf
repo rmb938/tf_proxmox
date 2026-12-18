@@ -32,10 +32,8 @@ resource "proxmox_virtual_environment_vm" "data_vm" {
 
   tags = ["data-vm", "vm-${var.name}"]
 
-  // this set to unknown bridge to prevent poweron
-  network_device {
-    bridge = "unknown"
-  }
+  // No network_device block: the VM gets no NIC (it only holds a disk and is never started). Any bridge,
+  // even a missing one, needs SDN.Use on it at create, which the CI token has only for real bridges.
 
   disk {
     datastore_id = var.datastore_id
