@@ -24,6 +24,7 @@ module "data_vm" {
   name         = "${var.name}-${count.index}"
   source       = "../data-vm"
   node_name    = data.proxmox_virtual_environment_vms.family.vms[0].node_name
+  pool_id      = var.pool_id
   datastore_id = var.datastore_id
   size         = var.additional_disks[count.index]
 }
@@ -108,6 +109,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   description = "Managed by Terraform, Deployed on ${formatdate("YYYY-MM-DD'T'hh:mm:ss-ZZZZZ", timestamp())}"
 
   node_name = data.proxmox_virtual_environment_vms.family.vms[0].node_name
+  pool_id   = var.pool_id
 
   tags = [for image_tag in setsubtract(data.proxmox_virtual_environment_vms.family.vms[0].tags, ["latest", "image"]) : "image-${image_tag}"]
 
@@ -142,10 +144,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
     }
   }
 
-  startup {
-    order    = tostring(var.startup_order)
-    up_delay = tostring(var.startup_delay)
-  }
+  // No startup block: setting startup order needs Sys.Modify on `/`, which CI doesn't get. Services retry
+  // until their dependencies are up instead.
 
   network_device {
     bridge = var.network_device_bridge

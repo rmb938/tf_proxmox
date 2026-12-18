@@ -26,6 +26,7 @@ resource "proxmox_virtual_environment_vm" "data_vm" {
 
   name      = "data-${random_uuid.data_vm.result}"
   node_name = var.node_name
+  pool_id   = var.pool_id
   started   = false
   on_boot   = false
 

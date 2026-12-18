@@ -10,6 +10,12 @@ variable "datastore_id" {
   type = string
 }
 
+# The CI token only has VM privileges on pool `general` (see README), so every VM it manages must be in it.
+# VMs in other pools (e.g. `sensitive`) are applied from the desktop.
+variable "pool_id" {
+  type = string
+}
+
 # Snippets live on their own local dir storage, so the PR plan token's Datastore.Allocate (needed to
 # list snippets) covers only them, never the VM disks on datastore_id.
 variable "snippets_datastore_id" {
@@ -51,16 +57,6 @@ variable "replacement" {
 variable "additional_disks" {
   type    = list(number)
   default = []
-}
-
-variable "startup_order" {
-  type    = number
-  default = 2000
-}
-
-variable "startup_delay" {
-  type    = number
-  default = 0
 }
 
 variable "cloud_config" {

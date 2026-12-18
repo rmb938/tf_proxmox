@@ -28,8 +28,6 @@ module "hashi-consul-1" {
   replacement      = 3
 
   cloud_config = local.hashi_consul_cloud_config
-
-  startup_order = 1003
 }
 
 module "hashi-consul-2" {
@@ -50,8 +48,6 @@ module "hashi-consul-2" {
   replacement      = 3
 
   cloud_config = local.hashi_consul_cloud_config
-
-  startup_order = 1003
 }
 
 module "hashi-consul-3" {
@@ -72,8 +68,5 @@ module "hashi-consul-3" {
   replacement      = 3
 
   cloud_config = local.hashi_consul_cloud_config
-
-  startup_order = 1004
-  startup_delay = 300
 }
 
