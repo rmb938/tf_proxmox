@@ -1,4 +1,4 @@
-resource "proxmox_virtual_environment_hardware_mapping_pci" "connextx-4" {
+resource "proxmox_hardware_mapping_pci" "connextx-4" {
   count = 7
 
   name = "connectx-4-vf-${count.index + 1}"
@@ -17,7 +17,7 @@ resource "proxmox_virtual_environment_hardware_mapping_pci" "connextx-4" {
 
 }
 
-resource "proxmox_virtual_environment_hardware_mapping_pci" "connextx-4-8" {
+resource "proxmox_hardware_mapping_pci" "connextx-4-8" {
   name = "connectx-4-vf-8"
 
   map = [
@@ -32,4 +32,16 @@ resource "proxmox_virtual_environment_hardware_mapping_pci" "connextx-4-8" {
     },
   ]
 
+}
+
+# The old long resource name is deprecated; these move the existing state to the new name.
+# They can be removed once applied.
+moved {
+  from = proxmox_virtual_environment_hardware_mapping_pci.connextx-4
+  to   = proxmox_hardware_mapping_pci.connextx-4
+}
+
+moved {
+  from = proxmox_virtual_environment_hardware_mapping_pci.connextx-4-8
+  to   = proxmox_hardware_mapping_pci.connextx-4-8
 }
