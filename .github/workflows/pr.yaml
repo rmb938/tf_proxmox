@@ -27,6 +27,16 @@ jobs:
         with:
           workload_identity_provider: "projects/455628669441/locations/global/workloadIdentityPools/github-actions/providers/gha-tf-proxmox"
 
+      # TEMPORARY (B2d test, do not merge): a branch job must be able to read state but not write it.
+      - name: State write must be denied
+        run: |
+          gcloud storage ls gs://rmb-lab-tf_proxmox/
+          if echo test | gcloud storage cp - gs://rmb-lab-tf_proxmox/b2d-403-test; then
+            echo "::error::branch job could write to the state bucket"
+            exit 1
+          fi
+          echo "write denied as expected"
+
       - uses: smallstep/action-install-step-cli@main
 
       - name: Bootstrap Step CLI
