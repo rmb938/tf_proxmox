@@ -23,32 +23,31 @@ Terraform to manage proxmox
     curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
     curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | tee /etc/apt/sources.list.d/tailscale.list
     apt-get update
-    apt-get install tailscale sudo
+    apt-get install tailscale
     tailscale up --ssh --advertise-tags "tag:servers,tag:proxmox"
     ```
     CI reaches the host at `freenas-pm.tailnet-047c.ts.net` (API on `:8006`, Tailscale SSH as `githubActions`).
     The UI cert comes from step-ca through Proxmox's built-in ACME client.
 1. Create a user for terraform to ssh
     ```bash
-    useradd -m githubActions
-    chsh -s /bin/bash githubActions
+    useradd -m -s /usr/sbin/nologin githubActions
     ```
-1. Use `visudo -f /etc/sudoers.d/githubActions` to give it the following permissions
-    ```bash
-    githubActions ALL=(root) NOPASSWD: /sbin/pvesm
-    githubActions ALL=(root) NOPASSWD: /sbin/qm
-    githubActions ALL=(root) NOPASSWD: /usr/bin/tee /var/lib/vz/*
-    githubActions ALL=(root) NOPASSWD: /usr/bin/tee /mnt/pve/*
-    githubActions ALL=(root) NOPASSWD: /usr/bin/tee /srv/pve-ci-snippets/snippets/*
-    ```
+    `githubActions` gets **no sudo and no shell**. Its only SSH use is uploading snippets, which Terraform does
+    over SFTP (`upload_mode = "sftp"`) into the directory it owns below. With a `nologin` shell, Tailscale SSH
+    serves SFTP in-process as the user, and refuses commands and interactive sessions (they run the
+    login shell). Don't add sudoers rules for `tee`: a `*` in a sudoers argument also matches `../` and extra
+    file names, so such a rule lets the user write any file as root.
 1. Create the `ci-snippets` storage. VM cloud-init snippets live here, apart from VM disks, so the PR plan
    token's `Datastore.Allocate` (Proxmox hides snippets from listings without it) covers only snippets.
     ```bash
     mkdir -p /srv/pve-ci-snippets
     pvesm add dir ci-snippets --path /srv/pve-ci-snippets --content snippets
+    install -d -o githubActions -g githubActions -m 0700 /srv/pve-ci-snippets/snippets
     pveum role add TerraformPlanSnippets --privs Datastore.Allocate,Datastore.Audit
     pveum acl modify /storage/ci-snippets --tokens 'githubActions@pam!plan' --roles TerraformPlanSnippets
     ```
+    Proxmox reads the snippets as root, so mode `0700` still works and keeps other host users out of the
+    cloud-init data.
     Never grant `Datastore.Allocate` on `freenas-nfs`: there it means deleting any VM's disk. An ACL on a
     deeper path replaces the inherited roles for that path, which is why the snippets role repeats
     `Datastore.Audit`.

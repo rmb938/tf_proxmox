@@ -36,6 +36,9 @@ resource "proxmox_virtual_environment_file" "user_data" {
   content_type = "snippets"
   datastore_id = var.snippets_datastore_id
   node_name    = data.proxmox_virtual_environment_vms.family.vms[0].node_name
+  # Snippets can't be uploaded through the API. SFTP writes them as the SSH user into a directory it owns,
+  # so the user needs no sudo on the host (the default `stream` mode uses `sudo tee`).
+  upload_mode = "sftp"
 
   source_raw {
     data = <<-EOF
@@ -60,6 +63,7 @@ resource "proxmox_virtual_environment_file" "meta_data" {
   content_type = "snippets"
   datastore_id = var.snippets_datastore_id
   node_name    = data.proxmox_virtual_environment_vms.family.vms[0].node_name
+  upload_mode  = "sftp"
 
   source_raw {
     data = <<-EOF
