@@ -30,7 +30,10 @@ resource "proxmox_virtual_environment_vm" "data_vm" {
   started   = false
   on_boot   = false
 
-  tags = ["data-vm", "vm-${var.name}"]
+  // No tags: PVE checks tag permissions at create against /vms/<new id> only, ignoring the pool, so the CI
+  // token (which has VM.Config.Options only through pool `general`) gets a 403. Description is checked
+  // against the pool.
+  description = "Data disk for ${var.name}"
 
   // No network_device block: the VM gets no NIC (it only holds a disk and is never started). Any bridge,
   // even a missing one, needs SDN.Use on it at create, which the CI token has only for real bridges.
