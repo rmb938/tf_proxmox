@@ -2,8 +2,10 @@
 // host's IP (ipfilter also filters ARP) or MAC. Only net0 gets it; additional NICs (OpenStack provider and
 // tunnel networks) carry other hosts' addresses, where OVN port security does this job instead.
 //
-// These resources need the VM's ID, so they're created just after the VM: a new VM boots unfiltered for a
-// few seconds (accepted: it's our own image, and replacements are reviewed).
+// These resources need the VM's ID, so they're created just after the VM starts. Until then a new VM is
+// fail-closed, not unfiltered: templates carry enable/ipfilter/macfilter (proxmox-images build-image.sh)
+// and Proxmox copies them on clone, so with no ipset yet only the MAC-derived link-local passes. First-boot
+// network calls may fail once and need to retry.
 
 locals {
   ipv4_address = split("/", var.ip_config_ipv4.address)[0]
