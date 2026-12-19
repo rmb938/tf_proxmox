@@ -23,6 +23,6 @@ module "test-vm" {
 
   cloud_config = <<-EOF
 bootcmd:
-  - date >> /var/tmp/bootcmd-v1
+  - date >> /var/tmp/bootcmd-v2
 EOF
 }
