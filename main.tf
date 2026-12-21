@@ -20,6 +20,7 @@ locals {
   ci_snippets_datastore                     = "ci-snippets"
   family_ubuntu_noble_lts_amd64_hardened    = "ubuntu-noble-lts-amd64-hardened"
   family_ubuntu_noble_lts_amd64_application = "ubuntu-noble-lts-amd64-application"
+  family_ubuntu_noble_lts_amd64_openbao     = "ubuntu-noble-lts-amd64-openbao"
 
   vmbr0v23_cidr    = "24"
   vmbr0v23_gateway = "192.168.23.254"
