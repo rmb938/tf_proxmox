@@ -133,22 +133,19 @@ Needs: an Administrator account on Proxmox with TOTP (`rbelgrave@pve`), `gcloud 
 login` with access to the state bucket, the step-ca root trusted by the desktop, `jq`, and the
 `sensitive-snippets` storage (Setup above).
 
-1. SSH in as root once by hand. Snippets go over SFTP as `root` through Tailscale SSH, whose `check` mode
-   asks for a browser login that Terraform can't do. This approves it for a while:
-    ```bash
-    ssh root@freenas-pm.tailnet-047c.ts.net true
-    ```
-1. Log in (asks for the password and a TOTP code; the ticket lasts about 2 hours):
-    ```bash
-    cd sensitive
-    eval "$(./login.sh)"
-    ```
-1. Plan and apply:
-    ```bash
-    terraform init -lockfile=readonly
-    terraform plan -out=tfplan
-    terraform apply tfplan
-    ```
+```bash
+sensitive/plan.sh    # log in + terraform plan
+sensitive/apply.sh   # log in + terraform apply (shows the plan, asks for "yes")
+```
+Each asks for the password and a TOTP code (`login.sh`), runs `terraform init`, then terraform with any
+extra args. `apply.sh` first runs `ssh root@freenas-pm.tailnet-047c.ts.net true`: snippets go over SFTP as
+`root` through Tailscale SSH, whose `check` mode needs a browser login that Terraform can't do.
+
+For other commands (`state`, `import`, ...), log in in your shell; the ticket lasts about 2 hours:
+```bash
+cd sensitive
+eval "$(./login.sh)"
+```
 
 `sensitive/` uses the same `modules/vm` as the main root, so a module change shows up in both plans. Keep
 `sensitive/.terraform.lock.hcl` in step with the root one when bumping providers.
