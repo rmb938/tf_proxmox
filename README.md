@@ -124,10 +124,10 @@ Terraform to manage proxmox
       same name, so only the apply job on `main` sees them.
 ## Sensitive root (desktop only)
 
-`sensitive/` is a separate Terraform root for the VMs in pool `sensitive` (today: `openbao-{1,2,3}`). CI
-never runs it: its tokens have no rights on that pool, and its state bucket `rmb-lab-tf_proxmox-sensitive`
-(from `tf_gcp_rmb-lab`) has no IAM bindings for CI. It's applied from the desktop as a person, with a
-short-lived ticket, so no long-lived credential for it exists anywhere.
+`sensitive/` is a separate Terraform root for the VMs in pool `sensitive` (today: `openbao-{1,2,3}` and
+`elasticsearch`). CI never runs it: its tokens have no rights on that pool, and its state bucket
+`rmb-lab-tf_proxmox-sensitive` (from `tf_gcp_rmb-lab`) has no IAM bindings for CI. It's applied from the
+desktop as a person, with a short-lived ticket, so no long-lived credential for it exists anywhere.
 
 Needs: an Administrator account on Proxmox with TOTP (`rbelgrave@pve`), `gcloud auth application-default
 login` with access to the state bucket, the step-ca root trusted by the desktop, `jq`, and the
