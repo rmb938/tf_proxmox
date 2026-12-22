@@ -74,8 +74,10 @@ module "elasticsearch" {
   ipv6_slaac_prefix = local.vmbr0v23_ipv6_slaac_prefix
   firewall_rules    = local.elasticsearch_firewall_rules
 
-  cpu              = 2
-  memory           = 16 * 1024
-  additional_disks = [100]
+  cpu    = 2
+  memory = 16 * 1024
+  # 1 TiB: ILM rolls over at 50 GB and deletes after 365 days, so a year of logs needs room. ES stops
+  # writing at its flood-stage disk watermark (95%), so size this for retention, not today's volume.
+  additional_disks = [1024]
   replacement      = 1
 }
