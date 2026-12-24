@@ -26,11 +26,15 @@ jobs:
       # code with this job's secrets.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      # Workload identity federation: the job's GitHub OIDC token is exchanged for a Tailscale key,
+      # so there is no Tailscale secret. This is the "apply" trust credential (claims: this
+      # repository_id + environment=apply, so only jobs in the `apply` environment can use it). The
+      # client ID and audience aren't secret.
       - name: Tailscale
-        uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3.3.0
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          oauth-client-id: TvnznVpHib21CNTRL-kkgrdG5YD721CNTRL
+          audience: api.tailscale.com/TvnznVpHib21CNTRL-kkgrdG5YD721CNTRL
           tags: tag:githubactions-tf-proxmox
 
       - name: Auth GCP
