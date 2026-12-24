@@ -116,9 +116,15 @@ Terraform to manage proxmox
     Never grant `Datastore.Allocate` on `freenas-nfs`: there it means deleting any VM's disk.
     `Datastore.AllocateSpace` only lets CI create and use its own VMs' volumes.
     Check the result with `pveum user token permissions githubActions@pam apply` (and `plan`).
+1. Tailscale trust credentials (admin console → Settings → Trust credentials → OpenID Connect, issuer GitHub),
+   no Tailscale secret in GitHub. Both have subject `repo:rmb938/tf_proxmox:*` and a writable `auth_keys` scope:
+    - `apply`: claims `repository_id=911771995` + `environment=apply`, tag `tag:githubactions-tf-proxmox`.
+    - `plan`: claim `repository_id=911771995`, tag `tag:githubactions-tf-proxmox-plan`.
+
+   Their client IDs and audiences go in `main.yaml` / `pr.yaml` (not secret). Both tags need a `tagOwners`
+   entry and the Proxmox `8006,22` + SSH `githubActions` rules in the tailnet policy.
 1. GitHub secrets
-    - Repository secrets (any branch): `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, and `PROXMOX_VE_API_TOKEN` set to
-      the `plan` token.
+    - Repository secret (any branch): `PROXMOX_VE_API_TOKEN` set to the `plan` token.
     - Environment `apply` (deployment branches: `main` only, no reviewer): `PROXMOX_VE_API_TOKEN` set to the
       `apply` token, and `PROXMOX_VE_SSH_PRIVATE_KEY`. Environment secrets override repository secrets with the
       same name, so only the apply job on `main` sees them.
