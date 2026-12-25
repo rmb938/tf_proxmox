@@ -5,6 +5,10 @@
 #   eval "$(./login.sh)"            # as rbelgrave@pve
 #   eval "$(./login.sh user@pve)"
 #
+# The password comes from 1Password (`op read`, via the desktop app integration); the TOTP code is
+# typed, so 1Password alone isn't enough to log in. PROXMOX_OP_REF overrides the secret reference
+# (needed for any user other than rbelgrave@pve).
+#
 # Same two-step flow as the provider's deprecated `otp` argument: password first (the answer has
 # NeedTFA=1 and a challenge ticket), then `password=totp:<code>` with `tfa-challenge=<that ticket>`.
 # Secrets go to curl through process substitution (printf is a builtin), never on its command line.
@@ -12,9 +16,17 @@ set -euo pipefail
 
 url="https://freenas-pm.tailnet-047c.ts.net:8006/api2/json/access/ticket"
 user="${1:-rbelgrave@pve}"
+# Vault "Private", item "freenas-pm.rmb938.me", by ID so a rename doesn't break it.
+op_ref="${PROXMOX_OP_REF:-op://ovnq2ecfghrxqb5ls6pu6ufyjy/hlbkurr5ejavr3qr3sz244xi34/password}"
 
-read -rsp "Proxmox password for $user: " password
-echo >&2
+if ! command -v op >/dev/null; then
+  echo "login.sh: the 1Password CLI (op) isn't installed" >&2
+  exit 1
+fi
+if ! password="$(op read -n "$op_ref")"; then
+  echo "login.sh: couldn't read $op_ref from 1Password (app locked, CLI integration off, or wrong reference?)" >&2
+  exit 1
+fi
 first="$(curl -fsS "$url" \
   --data-urlencode "username=$user" \
   --data-urlencode "password@"<(printf '%s' "$password"))"
