@@ -24,7 +24,7 @@ jobs:
     steps:
       # Actions are pinned to commit SHAs (comment = the tag it was on) so a moved tag can't run new
       # code with this job's secrets.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Workload identity federation: the job's GitHub OIDC token is exchanged for a Tailscale key,
       # so there is no Tailscale secret. This is the "apply" trust credential (claims: this
@@ -38,7 +38,7 @@ jobs:
           tags: tag:githubactions-tf-proxmox
 
       - name: Auth GCP
-        uses: 'google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed' # v2.1.13
+        uses: 'google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77' # v3.1.0
         with:
           workload_identity_provider: 'projects/455628669441/locations/global/workloadIdentityPools/github-actions/providers/gha-tf-proxmox'
 
@@ -54,7 +54,7 @@ jobs:
           sudo chmod 0644 /usr/local/share/ca-certificates/smallstep-homelab-prod.crt
           sudo update-ca-certificates
 
-      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: "1.17.3"
 
