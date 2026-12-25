@@ -135,15 +135,18 @@ Terraform to manage proxmox
 `rmb-lab-tf_proxmox-sensitive` (from `tf_gcp_rmb-lab`) has no IAM bindings for CI. It's applied from the
 desktop as a person, with a short-lived ticket, so no long-lived credential for it exists anywhere.
 
-Needs: an Administrator account on Proxmox with TOTP (`rbelgrave@pve`), `gcloud auth application-default
+Needs: an Administrator account on Proxmox with TOTP (`rbelgrave@pve`), its password in 1Password with
+the 1Password CLI (`op`) signed in through the desktop app integration, `gcloud auth application-default
 login` with access to the state bucket, the step-ca root trusted by the desktop, `jq`, and the
-`sensitive-snippets` storage (Setup above).
+`sensitive-snippets` storage (Setup above). The script has a default secret reference for `rbelgrave@pve`;
+set `PROXMOX_OP_REF=op://<vault>/<item>/password` to use another.
 
 ```bash
 sensitive/plan.sh    # log in + terraform plan
 sensitive/apply.sh   # log in + terraform apply (shows the plan, asks for "yes")
 ```
-Each asks for the password and a TOTP code (`login.sh`), runs `terraform init`, then terraform with any
+Each reads the password from 1Password and asks for a TOTP code (`login.sh`; the TOTP seed stays out of
+1Password so the login stays two factors), runs `terraform init`, then terraform with any
 extra args. `apply.sh` first runs `ssh root@freenas-pm.tailnet-047c.ts.net true`: snippets go over SFTP as
 `root` through Tailscale SSH, whose `check` mode needs a browser login that Terraform can't do.
 

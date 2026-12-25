@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Logs in (login.sh: password + TOTP) and runs `terraform apply` in this root, which shows the plan and
-# asks for "yes" before changing anything. Extra args go to terraform.
+# Logs in (login.sh: password from 1Password + typed TOTP) and runs `terraform apply` in this root,
+# which shows the plan and asks for "yes" before changing anything. Extra args go to terraform.
 set -euo pipefail
 cd "$(dirname "$0")"
 
