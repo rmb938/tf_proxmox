@@ -163,6 +163,16 @@ resource "proxmox_virtual_environment_vm" "vm" {
   initialization {
     datastore_id = var.datastore_id
 
+    // Without a dns block Proxmox copies the host's /etc/resolv.conf into cloud-init, which is
+    // Tailscale MagicDNS (100.100.100.100, ts.net search) on this host. Use the firewall's
+    // InfraServers (VLAN 23) addresses instead; every VM using this module is on vmbr0v23.
+    // cloud-init applies network config only on first boot (the instance-id is fixed), so
+    // existing VMs get this when rebuilt.
+    dns {
+      domain  = "us-homelab1.hl.rmb938.me"
+      servers = ["192.168.23.254", "2001:470:c14c:1::1"]
+    }
+
     ip_config {
       ipv4 {
         address = var.ip_config_ipv4.address
