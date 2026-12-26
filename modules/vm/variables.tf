@@ -101,8 +101,8 @@ variable "hostpci_mappings" {
 variable "ssh_authorized_keys" {
   type = list(string)
   default = [
-    # Linux Desktop
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFutfN7VVJImc1/URq84u6Vn/85Qj9G3B1zqORh31TT9",
+    # Linux Desktop (1Password "Linux Desktop SSH 2026")
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA6U4hEpn8AyeL1Gr+kHLTcsoHHKuKwRpMEy3vHJjA4g",
     # Linux DevStack VM
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPCGiaxV7RwUW0tez+Qk1kLPRJbbjDcAEGSw0EsARv/c"
   ]
