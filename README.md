@@ -130,8 +130,8 @@ Terraform to manage proxmox
       same name, so only the apply job on `main` sees them.
 ## Sensitive root (desktop only)
 
-`sensitive/` is a separate Terraform root for the VMs in pool `sensitive` (today: `openbao-{1,2,3}`;
-`elasticsearch` comes back at launch). CI never runs it: its tokens have no rights on that pool, and its state bucket
+`sensitive/` is a separate Terraform root for the VMs in pool `sensitive` (today: `openbao-{1,2,3}`
+and `hashi-consul-{1,2,3}`; `elasticsearch` comes back at launch). CI never runs it: its tokens have no rights on that pool, and its state bucket
 `rmb-lab-tf_proxmox-sensitive` (from `tf_gcp_rmb-lab`) has no IAM bindings for CI. It's applied from the
 desktop as a person, with a short-lived ticket, so no long-lived credential for it exists anywhere.
 
@@ -161,4 +161,5 @@ eval "$(./login.sh)"
 
 To rebuild an OpenBao node, bump its `replacement` in `sensitive/openbao.tf`, one node at a time. The new
 root disk has a new `systemd-creds` host key, so push the seal key again before it can unseal
-(`proxmox-images` OpenBao README).
+(`proxmox-images` OpenBao README). Consul servers (`sensitive/hashi-consul.tf`) are rebuilt the same way,
+one at a time, waiting for the new node to rejoin raft (`consul operator raft list-peers`) before the next.
