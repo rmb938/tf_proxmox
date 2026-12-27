@@ -6,7 +6,8 @@ locals {
   openbao_nodes = {
     # 3: rebuilt from the image with the node-local seal key id (proxmox-images#29), before init.
     # (2 recloned a template built from a checkout without #29.)
-    "openbao-1" = { ip = "192.168.23.52", replacement = 3 }
+    # 4: pre-launch rebuild onto the current images (bootstrap #20-#22, 20G base), standbys first.
+    "openbao-1" = { ip = "192.168.23.52", replacement = 4 }
     "openbao-2" = { ip = "192.168.23.53", replacement = 3 }
     "openbao-3" = { ip = "192.168.23.54", replacement = 3 }
   }
