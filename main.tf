@@ -16,12 +16,13 @@ terraform {
 }
 
 locals {
-  freenas_nfs_datastore                     = "freenas-nfs"
-  ci_snippets_datastore                     = "ci-snippets"
-  family_ubuntu_noble_lts_amd64_hardened    = "ubuntu-noble-lts-amd64-hardened"
-  family_ubuntu_noble_lts_amd64_application = "ubuntu-noble-lts-amd64-application"
-  family_ubuntu_noble_lts_amd64_openbao     = "ubuntu-noble-lts-amd64-openbao"
-  family_ubuntu_noble_lts_amd64_prometheus  = "ubuntu-noble-lts-amd64-prometheus"
+  freenas_nfs_datastore                      = "freenas-nfs"
+  ci_snippets_datastore                      = "ci-snippets"
+  family_ubuntu_noble_lts_amd64_hardened     = "ubuntu-noble-lts-amd64-hardened"
+  family_ubuntu_noble_lts_amd64_application  = "ubuntu-noble-lts-amd64-application"
+  family_ubuntu_noble_lts_amd64_openbao      = "ubuntu-noble-lts-amd64-openbao"
+  family_ubuntu_noble_lts_amd64_prometheus   = "ubuntu-noble-lts-amd64-prometheus"
+  family_ubuntu_noble_lts_amd64_hashi_consul = "ubuntu-noble-lts-amd64-hashi-consul"
 
   vmbr0v23_cidr    = "24"
   vmbr0v23_gateway = "192.168.23.254"
