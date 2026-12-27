@@ -41,6 +41,7 @@ locals {
   sensitive_snippets_datastore                = "sensitive-snippets"
   family_ubuntu_noble_lts_amd64_openbao       = "ubuntu-noble-lts-amd64-openbao"
   family_ubuntu_noble_lts_amd64_elasticsearch = "ubuntu-noble-lts-amd64-elasticsearch"
+  family_ubuntu_noble_lts_amd64_hashi_consul  = "ubuntu-noble-lts-amd64-hashi-consul"
 
   vmbr0v23_cidr              = "24"
   vmbr0v23_gateway           = "192.168.23.254"
