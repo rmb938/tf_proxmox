@@ -10,7 +10,7 @@ locals {
     # openbao-2 onward also gets the fixed openbao UID/GID 900 (proxmox-images#67).
     "openbao-1" = { ip = "192.168.23.52", replacement = 4 }
     "openbao-2" = { ip = "192.168.23.53", replacement = 4 }
-    "openbao-3" = { ip = "192.168.23.54", replacement = 3 }
+    "openbao-3" = { ip = "192.168.23.54", replacement = 4 }
   }
 
   openbao_node_ips = join(",", [for n in local.openbao_nodes : n.ip])
