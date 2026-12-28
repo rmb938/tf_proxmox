@@ -9,7 +9,8 @@ locals {
     # 4: pre-launch rebuild onto the current images (bootstrap #20-#22, 20G base), standbys first;
     # openbao-2 onward also gets the fixed openbao UID/GID 900 (proxmox-images#67).
     # 5: openbao-1 again, for the fixed UID/GID (its 4 was built before #67).
-    "openbao-1" = { ip = "192.168.23.52", replacement = 5 }
+    # 6: openbao-1 onto the image with openbao-root-shell (proxmox-images#78).
+    "openbao-1" = { ip = "192.168.23.52", replacement = 6 }
     "openbao-2" = { ip = "192.168.23.53", replacement = 4 }
     "openbao-3" = { ip = "192.168.23.54", replacement = 4 }
   }
