@@ -24,9 +24,10 @@ locals {
       action = "ACCEPT"
       proto  = "tcp"
       dport  = "8200"
-      # HAProxy t2 (.49/.50), Consul servers (.55-.57), Prometheus (.58), OPNsense (.254, tailnet SNAT).
-      source  = "192.168.23.49,192.168.23.50,192.168.23.55,192.168.23.56,192.168.23.57,192.168.23.58,192.168.23.254"
-      comment = "OpenBao API: t2, Consul, Prometheus, OPNsense"
+      # HAProxy t1 (.47/.48, bao proxy direct), t2 (.49/.50), Consul servers (.55-.57), Prometheus (.58),
+      # OPNsense (.254, tailnet SNAT).
+      source  = "192.168.23.47,192.168.23.48,192.168.23.49,192.168.23.50,192.168.23.55,192.168.23.56,192.168.23.57,192.168.23.58,192.168.23.254"
+      comment = "OpenBao API: t1, t2, Consul, Prometheus, OPNsense"
     },
     {
       type    = "in"
