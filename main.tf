@@ -23,6 +23,7 @@ locals {
   family_ubuntu_noble_lts_amd64_openbao      = "ubuntu-noble-lts-amd64-openbao"
   family_ubuntu_noble_lts_amd64_prometheus   = "ubuntu-noble-lts-amd64-prometheus"
   family_ubuntu_noble_lts_amd64_hashi_consul = "ubuntu-noble-lts-amd64-hashi-consul"
+  family_ubuntu_noble_lts_amd64_haproxy_t2   = "ubuntu-noble-lts-amd64-haproxy-t2"
 
   vmbr0v23_cidr    = "24"
   vmbr0v23_gateway = "192.168.23.254"
