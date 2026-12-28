@@ -1,6 +1,7 @@
 # Prometheus (proxmox-images family ubuntu-noble-lts-amd64-prometheus). Scrape targets come from Consul;
-# .58 is a source in OpenBao's, Consul's and HAProxy's rules, and in modules/vm's metrics ports (:9100, :2020). The data disk (/var/lib/prometheus) is a
-# separate data VM, so it survives a `replacement` bump; the image creates the prometheus user as 908:908.
+# .58 is a source in OpenBao's, Consul's and HAProxy's rules, and in modules/vm's metrics ports (:9100,
+# :2020). The data disk (/var/lib/prometheus) is a separate data VM, so it survives a `replacement` bump; the
+# image creates the prometheus user as 908:908.
 locals {
   # Input policy is ACCEPT (modules/vm/firewall.tf), so each port is allow-listed: ACCEPTs, then a DROP.
   # Ports: Prometheus web 9090 (TLS; Grafana PDC and the Consul health check reach it from the VM itself),
