@@ -59,6 +59,14 @@ resource "proxmox_virtual_environment_firewall_ipset" "ipfilter_net0" {
     name    = local.ipv6_address
     comment = "SLAAC EUI-64"
   }
+
+  dynamic "cidr" {
+    for_each = var.ipfilter_extra_ipv4
+    content {
+      name    = cidr.value
+      comment = "extra IPv4 (ipfilter_extra_ipv4)"
+    }
+  }
 }
 
 resource "proxmox_virtual_environment_firewall_rules" "vm" {
