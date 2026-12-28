@@ -31,6 +31,17 @@ locals {
       comment = "OpenBao API: t1, t2, Consul, Prometheus, OPNsense"
     },
     {
+      type   = "in"
+      action = "ACCEPT"
+      proto  = "tcp"
+      dport  = "8200"
+      # Main LAN, for the userpass + TOTP admin login direct to a node (no HAProxy: it needs Consul, which
+      # needs secrets written with this login). Same CIDR as the userpass token_bound_cidrs; OPNsense
+      # decides which LAN devices reach InfraServers at all.
+      source  = "192.168.26.0/24"
+      comment = "OpenBao API: main LAN (admin login)"
+    },
+    {
       type    = "in"
       action  = "ACCEPT"
       proto   = "tcp"
