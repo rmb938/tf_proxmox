@@ -1,5 +1,5 @@
 # Prometheus (proxmox-images family ubuntu-noble-lts-amd64-prometheus). Scrape targets come from Consul;
-# .58 is a source in OpenBao's, Consul's and HAProxy's rules. The data disk (/var/lib/prometheus) is a
+# .58 is a source in OpenBao's, Consul's and HAProxy's rules, and in modules/vm's metrics ports (:9100, :2020). The data disk (/var/lib/prometheus) is a
 # separate data VM, so it survives a `replacement` bump; the image creates the prometheus user as 908:908.
 locals {
   # Input policy is ACCEPT (modules/vm/firewall.tf), so each port is allow-listed: ACCEPTs, then a DROP.
@@ -89,7 +89,7 @@ module "prometheus" {
   cpu              = 1
   memory           = 2 * 1024
   additional_disks = [100]
-  replacement      = 2
+  replacement      = 3
 
   # The application role's per-boot scripts load /etc/cloud-environment into the systemd environment
   # (01_systemd_environment.sh), where the Consul config's node_meta reads it.

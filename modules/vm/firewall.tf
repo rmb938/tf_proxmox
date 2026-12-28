@@ -10,6 +10,9 @@
 locals {
   ipv4_address = split("/", var.ip_config_ipv4.address)[0]
 
+  // prometheus.tf; the only source allowed to the metrics ports below.
+  prometheus_ipv4 = "192.168.23.58"
+
   // SLAAC EUI-64 address: the MAC with the universal/local bit (0x02 of the first octet) flipped and ff:fe
   // inserted in the middle. Terraform has no bitwise operators, so the bit is flipped arithmetically.
   mac_octets = [for o in split(":", proxmox_virtual_environment_vm.vm.network_device[0].mac_address) : parseint(o, 16)]
@@ -90,6 +93,42 @@ resource "proxmox_virtual_environment_firewall_rules" "vm" {
     sport   = "547"
     dport   = "546"
     comment = "no rogue DHCPv6 server"
+  }
+
+  // Every image runs node-exporter (:9100) and fluent-bit's metrics server (:2020, ansible-bootstrap-role)
+  // on all addresses; only Prometheus scrapes them. Its own scrapes of itself stay inside the guest.
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "9100"
+    source  = local.prometheus_ipv4
+    comment = "node-exporter: Prometheus"
+  }
+
+  rule {
+    type    = "in"
+    action  = "ACCEPT"
+    proto   = "tcp"
+    dport   = "2020"
+    source  = local.prometheus_ipv4
+    comment = "fluent-bit metrics: Prometheus"
+  }
+
+  rule {
+    type    = "in"
+    action  = "DROP"
+    proto   = "tcp"
+    dport   = "9100"
+    comment = "node-exporter: everyone else"
+  }
+
+  rule {
+    type    = "in"
+    action  = "DROP"
+    proto   = "tcp"
+    dport   = "2020"
+    comment = "fluent-bit metrics: everyone else"
   }
 
   dynamic "rule" {
