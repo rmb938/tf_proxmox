@@ -12,9 +12,10 @@ locals {
       proto  = "tcp"
       dport  = "9200"
       # Every host's fluent-bit (VMs and the step-ca Pi). Kibana reaches ES on the VM's own address, so it
-      # never crosses this firewall, and browsers only talk to Kibana, which makes the ES calls itself.
-      source  = "192.168.23.0/24"
-      comment = "Elasticsearch API: VLAN 23"
+      # never crosses this firewall. VLAN 26 clients use it directly for read-only log queries with an API
+      # key (the `elastic` CLI on the desktop); the key's role is the limit, not this rule.
+      source  = "192.168.23.0/24,192.168.26.0/24"
+      comment = "Elasticsearch API: VLAN 23 + VLAN 26 clients"
     },
     {
       type   = "in"
