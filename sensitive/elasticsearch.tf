@@ -79,5 +79,6 @@ module "elasticsearch" {
   # 1 TiB: ILM rolls over at 50 GB and deletes after 365 days, so a year of logs needs room. ES stops
   # writing at its flood-stage disk watermark (95%), so size this for retention, not today's volume.
   additional_disks = [1024]
-  replacement      = 1
+  # 2: onto the image with the fluent-bit user in the file realm (proxmox-images#82).
+  replacement = 2
 }
