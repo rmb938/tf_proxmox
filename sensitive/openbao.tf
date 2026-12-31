@@ -10,7 +10,9 @@ locals {
     # openbao-2 onward also gets the fixed openbao UID/GID 900 (proxmox-images#67).
     # 5: openbao-1 again, for the fixed UID/GID (its 4 was built before #67).
     # 6: openbao-1 onto the image with openbao-root-shell (proxmox-images#78).
-    "openbao-1" = { ip = "192.168.23.52", replacement = 6 }
+    # 7 (openbao-1), 5 (openbao-2, openbao-3): onto the images with the current fluent-bit config
+    # (ansible-bootstrap-role up to #45, proxmox-images#89), one node per PR, the active node last.
+    "openbao-1" = { ip = "192.168.23.52", replacement = 7 }
     "openbao-2" = { ip = "192.168.23.53", replacement = 4 }
     "openbao-3" = { ip = "192.168.23.54", replacement = 4 }
   }
