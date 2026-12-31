@@ -80,6 +80,7 @@ module "elasticsearch" {
   # 1 TiB: ILM rolls over at 50 GB and deletes after 365 days, so a year of logs needs room. ES stops
   # writing at its flood-stage disk watermark (95%), so size this for retention, not today's volume.
   additional_disks = [1024]
-  # 3: onto the image with the commands data stream + wider fluent-bit role (proxmox-images#84).
-  replacement = 3
+  # 4: onto the image with FQDN host.name, journal log.level, no auth/kern-log inputs and tail inputs
+  # reading from head (ansible-bootstrap-role#40, #44; proxmox-images#88, #89).
+  replacement = 4
 }
