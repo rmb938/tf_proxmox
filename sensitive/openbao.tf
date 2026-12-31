@@ -11,10 +11,11 @@ locals {
     # 5: openbao-1 again, for the fixed UID/GID (its 4 was built before #67).
     # 6: openbao-1 onto the image with openbao-root-shell (proxmox-images#78).
     # 7 (openbao-1), 5 (openbao-2, openbao-3): onto the images with the current fluent-bit config
-    # (ansible-bootstrap-role up to #45, proxmox-images#89), one node per PR, the active node last.
+    # (ansible-bootstrap-role up to #45, proxmox-images#89). All three at once (an outage until the
+    # seal keys are pushed; nothing in production uses OpenBao yet, raft data stays on the data disks).
     "openbao-1" = { ip = "192.168.23.52", replacement = 7 }
-    "openbao-2" = { ip = "192.168.23.53", replacement = 4 }
-    "openbao-3" = { ip = "192.168.23.54", replacement = 4 }
+    "openbao-2" = { ip = "192.168.23.53", replacement = 5 }
+    "openbao-3" = { ip = "192.168.23.54", replacement = 5 }
   }
 
   openbao_node_ips = join(",", [for n in local.openbao_nodes : n.ip])
