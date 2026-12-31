@@ -5,8 +5,8 @@
 locals {
   hashi_consul_nodes = {
     "hashi-consul-1" = { ip = "192.168.23.55", replacement = 2 }
-    "hashi-consul-2" = { ip = "192.168.23.56", replacement = 1 }
-    "hashi-consul-3" = { ip = "192.168.23.57", replacement = 1 }
+    "hashi-consul-2" = { ip = "192.168.23.56", replacement = 2 }
+    "hashi-consul-3" = { ip = "192.168.23.57", replacement = 2 }
   }
 
   hashi_consul_node_ips = join(",", [for n in local.hashi_consul_nodes : n.ip])
