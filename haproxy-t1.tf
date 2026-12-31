@@ -7,8 +7,8 @@ locals {
   haproxy_t1_vip = "192.168.23.46"
 
   haproxy_t1_nodes = {
-    "haproxy-t1-1" = { ip = "192.168.23.47", replacement = 2 }
-    "haproxy-t1-2" = { ip = "192.168.23.48", replacement = 2 }
+    "haproxy-t1-1" = { ip = "192.168.23.47", replacement = 3 }
+    "haproxy-t1-2" = { ip = "192.168.23.48", replacement = 3 }
   }
 
   # Input policy is ACCEPT (modules/vm/firewall.tf), so each port is allow-listed: ACCEPTs, then a DROP.
