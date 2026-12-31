@@ -90,7 +90,7 @@ module "prometheus" {
   cpu              = 1
   memory           = 2 * 1024
   additional_disks = [100]
-  replacement      = 5
+  replacement      = 6
 
   # The application role's per-boot scripts load /etc/cloud-environment into the systemd environment
   # (01_systemd_environment.sh), where the Consul config's node_meta reads it.
