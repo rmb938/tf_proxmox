@@ -5,8 +5,8 @@
 # sources in OpenBao's and Consul's rules.
 locals {
   haproxy_t2_nodes = {
-    "haproxy-t2-1" = { ip = "192.168.23.49", replacement = 1 }
-    "haproxy-t2-2" = { ip = "192.168.23.50", replacement = 1 }
+    "haproxy-t2-1" = { ip = "192.168.23.49", replacement = 2 }
+    "haproxy-t2-2" = { ip = "192.168.23.50", replacement = 2 }
   }
 
   # Input policy is ACCEPT (modules/vm/firewall.tf), so each port is allow-listed: ACCEPTs, then a DROP.
