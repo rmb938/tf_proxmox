@@ -35,6 +35,26 @@ locals {
       comment = "ACME http-01 from the step-ca Pi"
     },
     {
+      type   = "in"
+      action = "ACCEPT"
+      proto  = "tcp"
+      dport  = "6514"
+      # fluent-bit-opnsense (proxmox-images#92): OPNsense's syslog over TLS, from its VLAN 23 address (the
+      # gateway). It accepts any step-ca client cert, so this rule is what limits who can send; ipfilter stops
+      # VMs from claiming .254.
+      source  = "192.168.23.254"
+      comment = "OPNsense syslog (TLS): OPNsense"
+    },
+    {
+      type   = "in"
+      action = "ACCEPT"
+      proto  = "tcp"
+      dport  = "2021"
+      # fluent-bit-opnsense's metrics; the host fluent-bit's :2020 is in modules/vm.
+      source  = "192.168.23.58"
+      comment = "fluent-bit-opnsense metrics: Prometheus"
+    },
+    {
       type    = "in"
       action  = "DROP"
       proto   = "tcp"
@@ -54,6 +74,20 @@ locals {
       proto   = "tcp"
       dport   = "80"
       comment = "http-01 responder: everyone else"
+    },
+    {
+      type    = "in"
+      action  = "DROP"
+      proto   = "tcp"
+      dport   = "6514"
+      comment = "OPNsense syslog: everyone else"
+    },
+    {
+      type    = "in"
+      action  = "DROP"
+      proto   = "tcp"
+      dport   = "2021"
+      comment = "fluent-bit-opnsense metrics: everyone else"
     },
   ]
 }
@@ -80,7 +114,6 @@ module "elasticsearch" {
   # 1 TiB: ILM rolls over at 50 GB and deletes after 365 days, so a year of logs needs room. ES stops
   # writing at its flood-stage disk watermark (95%), so size this for retention, not today's volume.
   additional_disks = [1024]
-  # 5: onto the image with the OPNsense syslog pipelines, templates and opnsense-syslog role
-  # (proxmox-images#91).
-  replacement = 5
+  # 6: onto the image with fluent-bit-opnsense, OPNsense's syslog input on 6514 (proxmox-images#92).
+  replacement = 6
 }
