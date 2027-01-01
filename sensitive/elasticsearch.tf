@@ -114,7 +114,7 @@ module "elasticsearch" {
   # 1 TiB: ILM rolls over at 50 GB and deletes after 365 days, so a year of logs needs room. ES stops
   # writing at its flood-stage disk watermark (95%), so size this for retention, not today's volume.
   additional_disks = [1024]
-  # 7: onto the image whose fluent-bit-opnsense checks OPNsense's client cert against root +
-  # intermediate (proxmox-images#93).
-  replacement = 7
+  # 8: onto the image whose fluent-bit-opnsense checks OPNsense's client cert against root +
+  # intermediate (proxmox-images#93; 7's image was built without it).
+  replacement = 8
 }
